@@ -482,6 +482,13 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
   .dv-svg rect.fr{stroke-dashoffset:0}
   .dv-svg .water{opacity:1}
 }
+/* 검색: H1 에 현장명, 출처 링크, 푸터 하위 페이지 */
+.hero h1 .h1-site{display:block;font-family:var(--sans);font-size:clamp(15px,1.7vw,19px);font-weight:600;letter-spacing:.06em;line-height:1.4;margin-bottom:12px;opacity:.9}
+.src a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.src a:hover,.src a:focus-visible{opacity:.75}
+.ftr-links{font-size:13px;line-height:1.9;margin:22px 0 0;opacity:.85}
+.ftr-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 3px}
+.ftr-links a:hover,.ftr-links a:focus-visible{opacity:.7}
 </style>
 </head>
 <body>
@@ -526,7 +533,7 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
     </div>
     <div class="hero-in">
       <p class="hero-eb">DEOKSO 2차 모집 · 1차 278세대 완판</p>
-      <h1>1차 완판<br><em>이번엔 84㎡까지</em></h1>
+      <h1><span class="h1-site">덕소역 더블뷰 한강</span>1차 완판<br><em>이번엔 84㎡까지</em></h1>
       <p class="hero-sub">1차 278세대가 마감되고, 1·2차 합계 425세대 중 2차 모집이 시작됩니다. 국민평형 84㎡가 새로 더해지고 평면도와 분양가는 다음 주 공개됩니다. 덕소역 도보 5분, 한강을 두 번 담는 10년 장기민간임대.</p>
       <div class="hero-stats">
         <div class="hero-stat"><b class="num" data-count="278">278<small>세대</small></b><span>1차 완판</span></div>
@@ -887,6 +894,7 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
       <span>대표전화 <a href="tel:1555-1087" class="nb" style="color:var(--paper)">1555-1087</a></span>
     </div>
 
+    <nav class="ftr-links" aria-label="덕소역 더블뷰 한강 안내">현장 안내 — <a href="/location/">입지환경</a> · <a href="/premium/">프리미엄</a> · <a href="/unit/">타입·면적</a> · <a href="/guide/">임대 안내</a> · <a href="/contact/">홍보관·관심접수</a></nav>
     <p class="ftr-note">
       ※ 본 홈페이지에 사용된 CG·이미지는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있으며, 사업 과정 및 실제 시공에 따라 변경될 수 있습니다.<br>
       ※ 2차 모집의 타입별 세대수·평면도·분양가는 다음 주 공개 예정이며, 공개 전 접수된 사전 관심고객에게 순차 안내됩니다.
