@@ -74,7 +74,7 @@ module.exports = async (req, res) => {
             </table>
             <p style="margin-top:20px;color:#6E655C;font-size:12px;">
               덕소역 더블뷰 한강 안내 ·
-              <a href="https://deokso-doubleview.vercel.app" style="color:#3E8FC0;">홈페이지 바로가기</a>
+              <a href="https://deokso.timeszip.com" style="color:#3E8FC0;">홈페이지 바로가기</a>
             </p>
           </div>
         `

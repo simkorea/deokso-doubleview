@@ -33,4 +33,4 @@ Allow: /
 User-agent: Daum
 Allow: /
 
-Sitemap: https://deokso-doubleview.vercel.app/sitemap.xml
+Sitemap: https://deokso.timeszip.com/sitemap.xml
