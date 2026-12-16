@@ -489,6 +489,11 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
 .ftr-links{font-size:13px;line-height:1.9;margin:22px 0 0;opacity:.85}
 .ftr-links a{color:inherit;text-decoration:underline;text-underline-offset:3px;margin:0 3px}
 .ftr-links a:hover,.ftr-links a:focus-visible{opacity:.7}
+.facts{margin:26px 0 0;display:grid;gap:14px 32px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.facts div{border-top:1px solid currentColor;padding-top:10px}
+.facts dt{font-weight:700;margin:0 0 4px}
+.facts dd{margin:0;font-size:15px;line-height:1.75;opacity:.92}
+.facts-note{margin:14px 0 0;font-size:12.5px;opacity:.85}
 </style>
 </head>
 <body>
@@ -647,7 +652,14 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
         <div class="shot reveal d1"><img src="images/dv/traffic-1.jpg" alt="덕소역 더블뷰 한강 교통망 안내 — 서울 방면 접근성" loading="lazy" width="960" height="600"></div>
         <div class="shot reveal d2"><img src="images/dv/traffic-2.jpg" alt="덕소역 KTX 및 광역철도 안내" loading="lazy" width="960" height="600"></div>
       </div>
-      <p class="sec-lead reveal" style="margin:18px 0 0;font-size:12.5px">※ 광역철도 등 개발계획은 관계기관 사정에 따라 변경 또는 취소될 수 있습니다.</p>
+      <dl class="facts reveal">
+        <div><dt>경의중앙선 · 청량리</dt><dd>덕소역에서 경의중앙선으로 청량리역까지 약 20분대입니다.</dd></div>
+        <div><dt>지하철 · 잠실</dt><dd>경의중앙선 구리역에서 8호선으로 환승하면 잠실역까지 약 30분대입니다.</dd></div>
+        <div><dt>자동차 · 잠실</dt><dd>덕소삼패IC를 통해 잠실까지 자동차로 약 30분대입니다. 서울양양고속도로와 수도권제1순환고속도로가 가깝습니다.</dd></div>
+        <div><dt>KTX-이음</dt><dd>중앙선 청량리~부전 구간 KTX-이음이 덕소역에 정차해, 부산 방면까지 환승 없이 이동할 수 있습니다. 운행 횟수는 코레일 시간표를 확인해 주세요.</dd></div>
+        <div><dt>광역철도 계획</dt><dd>GTX-E(인천공항~덕소)·GTX-F(수도권 순환) 노선 계획에 덕소가 포함되어 있으며, 2035년 개통을 목표로 하고 있습니다.</dd></div>
+      </dl>
+      <p class="facts-note reveal">※ 소요 시간은 교통 상황에 따라 달라질 수 있습니다. 광역철도 등 개발계획은 관계기관 사정에 따라 변경 또는 취소될 수 있습니다.</p>
     </div>
   </div>
 
@@ -656,9 +668,16 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
       <p class="sec-eb reveal">RIVER LIFE</p>
       <h2 class="reveal d1">한강이 일상이 되는 자리</h2>
       <div class="duo">
-        <div class="shot reveal d1"><img src="images/dv/hangang-life.jpg" alt="한강 생활권 안내" loading="lazy" width="960" height="600"></div>
-        <div class="shot reveal d2"><img src="images/dv/edu-env.jpg" alt="덕소 교육환경 안내" loading="lazy" width="960" height="600"></div>
+        <div class="shot reveal d1"><img src="images/dv/hangang-life.jpg" alt="덕소 교육환경 안내 — 농어촌특별전형 인정 학교" loading="lazy" width="960" height="600"></div>
+        <div class="shot reveal d2"><img src="images/dv/edu-env.jpg" alt="GTX-B·E·F 광역철도 계획 안내" loading="lazy" width="960" height="600"></div>
       </div>
+      <dl class="facts reveal">
+        <div><dt>초등학교</dt><dd>덕소초, 와부초, 도심초, 예봉초</dd></div>
+        <div><dt>중학교</dt><dd>와부중, 덕소중, 예봉중</dd></div>
+        <div><dt>고등학교</dt><dd>와부고, 덕소고</dd></div>
+        <div><dt>농어촌특별전형</dt><dd>사업지가 있는 와부읍은 읍 지역으로, 주변 학교가 대학 입시의 농어촌특별전형 대상 학교로 안내되고 있습니다. 6년 특례형은 중·고교 6년 동안 학생과 부모가 모두 해당 지역에 거주해야 합니다.</dd></div>
+      </dl>
+      <p class="facts-note reveal">※ 농어촌특별전형 자격과 인정 범위는 대학과 연도별 모집요강에 따라 다르므로 반드시 해당 대학 요강을 확인해 주세요.</p>
     </div>
   </div>
 </section>
@@ -693,6 +712,12 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
         <div class="pt reveal d1"><p class="n">CARE</p><b>돌봄센터</b><span>아이와 부모의 하루를 보듬는 공간</span></div>
         <div class="pt reveal d2"><p class="n">SENIOR</p><b>시니어클럽</b><span>여유로운 교류의 시간</span></div>
       </div>
+      <dl class="facts reveal">
+        <div><dt>강변 배치</dt><dd>3개동이 한강을 향해 강변에 바로 면하게 배치되어, 낮은 층에서도 한강이 보이도록 계획했습니다.</dd></div>
+        <div><dt>두 방향 조망</dt><dd>거실 파노라마 창과 안방 창, 서로 다른 두 방향에서 한강을 마주합니다. 이름의 '더블뷰'가 여기서 왔습니다.</dd></div>
+        <div><dt>4bay 판상형</dt><dd>채광과 통풍을 함께 확보한 4bay 판상형 구조입니다.</dd></div>
+        <div><dt>커뮤니티 9종</dt><dd>피트니스센터, 스크린골프장, 사우나, 입주민 라운지, 북카페, 어린이 도서관, 게스트하우스, 돌봄센터, 시니어클럽이 계획되어 있습니다.</dd></div>
+      </dl>
       <div class="shot reveal" style="margin-top:20px"><img src="images/dv/community.jpg" alt="덕소역 더블뷰 한강 커뮤니티 안내" loading="lazy" width="960" height="600"></div>
     </div>
   </div>
@@ -739,6 +764,12 @@ input::placeholder,textarea::placeholder{color:#9DAAB3}
           <tfoot><tr><td>1차 합계</td><td class="num r">278</td><td colspan="5"></td></tr></tfoot>
         </table>
       </div>
+      <dl class="facts reveal">
+        <div><dt>74㎡ (32평형)</dt><dd>1차 공급 278세대 가운데 203세대(74A 166세대, 74B 37세대)가 74㎡입니다. 분양면적은 약 107.8㎡, 전용률은 약 69%입니다.</dd></div>
+        <div><dt>59㎡ (25평형)</dt><dd>59A 57세대, 59B 18세대로 모두 75세대입니다. 분양면적 83.22㎡, 전용률 71.80%입니다.</dd></div>
+        <div><dt>84㎡ 국민평형 (2차 신설)</dt><dd>2차 모집에 새로 더해지는 타입입니다. 세대수와 면적, 평면은 확정 자료가 공개되는 대로 안내드립니다.</dd></div>
+        <div><dt>면적 보는 법</dt><dd>전용면적은 세대 안에서 실제로 쓰는 면적, 분양면적은 전용에 계단·복도 같은 공용면적을 더한 면적입니다. 계약면적에는 지하주차장 등 기타 공용면적이 더해집니다.</dd></div>
+      </dl>
       <p class="sec-lead reveal" style="margin:16px 0 0;font-size:12.5px">※ 상기 면적은 1차 공급 기준이며 인·허가 과정에서 변경될 수 있습니다. 84㎡(국민평형)의 면적·평면·분양가는 다음 주 공개 예정입니다.</p>
     </div>
   </div>

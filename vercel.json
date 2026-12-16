@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path((?!api/|googlefe13fc936f9d26f5\\.html).*)",
+      "has": [{ "type": "host", "value": "deokso-doubleview.vercel.app" }],
+      "destination": "https://deokso.timeszip.com/:path",
+      "statusCode": 301
+    }
+  ]
+}
