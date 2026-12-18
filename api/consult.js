@@ -5,8 +5,14 @@ module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).end();
 
-  const { name, phone, unit_type, message, channel, utm } = req.body || {};
+  const { name, phone, unit_type, message, channel, visit_date, privacy_consent, attribution } = req.body || {};
   if (!name || !phone) return res.status(400).json({ error: '이름과 연락처는 필수입니다.' });
+  if (privacy_consent !== true) return res.status(400).json({ error: '개인정보 수집·이용 동의를 확인해 주세요.' });
+  /* 공통 form.js 는 utm_* 를 attribution 에 담아 보낸다 */
+  const a = attribution && typeof attribution === 'object' ? attribution : {};
+  const utm = { source: a.utm_source, medium: a.utm_medium, campaign: a.utm_campaign };
+  const visitLine = visit_date ? `[방문 희망일] ${String(visit_date).slice(0, 40)}` : '';
+  const note = [visitLine, typeof message === 'string' ? message.slice(0, 2000) : ''].filter(Boolean).join('\n') || null;
 
   /* 광고 유입 구분. 허용 값만 받는다(임의 문자열이 source 로 들어가지 않게). */
   const fromToss = channel === 'toss';
@@ -27,7 +33,7 @@ module.exports = async (req, res) => {
       .filter(Boolean)
       .join(' / ');
   })();
-  const storedMessage = [message || null, utmLine ? `[유입경로] ${utmLine}` : ''].filter(Boolean).join('\n') || null;
+  const storedMessage = [note, utmLine ? `[유입경로] ${utmLine}` : ''].filter(Boolean).join('\n') || null;
 
   /* ── 1. Supabase 저장 ── */
   const SUPABASE_URL = 'https://tctilpuhknxucrlnhlky.supabase.co';
@@ -108,7 +114,7 @@ module.exports = async (req, res) => {
               </tr>
               <tr>
                 <td style="padding:10px 14px;background:#F2F5F6;font-weight:700;border:1px solid #CBDDE8;color:#14455F;">문의 내용</td>
-                <td style="padding:10px 14px;border:1px solid #CBDDE8;white-space:pre-wrap;">${esc(message) || '없음'}</td>
+                <td style="padding:10px 14px;border:1px solid #CBDDE8;white-space:pre-wrap;">${esc(note) || '없음'}</td>
               </tr>
             </table>
             <p style="margin-top:20px;color:#6E655C;font-size:12px;">

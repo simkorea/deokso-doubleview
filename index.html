@@ -964,18 +964,18 @@ input::placeholder,textarea::placeholder{color:#A39E97}
       <p class="sec-lead reveal d2">84㎡ 평면이 공개되었습니다. 관심 타입을 남겨주시면 분양가와 조건을 안내드리고, 방문 상담 일정도 함께 잡아드립니다.</p>
       <div class="form-grid">
         <div class="form-card reveal d1">
-          <form id="bookForm" novalidate>
+          <form id="bookForm" data-consult novalidate>
             <div class="field">
               <label for="f-name">성함 *</label>
-              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="성함을 입력해 주세요" required>
+              <input type="text" id="f-name" data-check="name" maxlength="80" name="name" autocomplete="name" placeholder="성함을 입력해 주세요" required>
             </div>
             <div class="field">
               <label for="f-phone">연락처 *</label>
-              <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000" required>
+              <input type="tel" id="f-phone" data-check="phone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000" required>
             </div>
             <div class="field">
               <label for="f-unit">관심 타입</label>
-              <select id="f-unit" name="unit_type">
+              <select id="f-unit" data-check="unit" name="unit_type">
                 <option value="">선택해 주세요</option>
                 <option>84A (국민평형 · 신설)</option>
                 <option>74A</option><option>74B</option>
@@ -999,10 +999,11 @@ input::placeholder,textarea::placeholder{color:#A39E97}
             </div>
             <div class="field">
               <label for="f-msg">문의 내용</label>
-              <textarea id="f-msg" name="message" placeholder="궁금하신 점을 남겨주세요."></textarea>
+              <input type="hidden" id="f-visit" data-check="visit">
+              <textarea id="f-msg" data-check="message" maxlength="2000" name="message" placeholder="궁금하신 점을 남겨주세요."></textarea>
             </div>
             <div class="agree">
-              <input type="checkbox" id="f-agree" required>
+              <input type="checkbox" id="f-agree" data-check="agree" required>
               <label for="f-agree" style="margin:0;font-weight:400">
                 [필수] 개인정보 수집·이용에 동의합니다.
                 <a href="#" id="privBtn">내용 보기</a>
@@ -1014,9 +1015,10 @@ input::placeholder,textarea::placeholder{color:#A39E97}
               <b>보유 기간</b> 모집 종료 후 6개월 이내 파기<br>
               동의를 거부하실 수 있으나, 거부 시 상담 안내가 어렵습니다.
             </div>
-            <button class="btn" id="submitBtn" type="submit">사전 관심 접수하기</button>
-            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+            <button class="btn" id="submitBtn" data-check="submit" type="submit">사전 관심 접수하기</button>
+            <p class="form-msg err" id="formMsg" data-check="error" role="alert" aria-live="polite" tabindex="-1"></p>
           </form>
+          <p class="form-msg ok" data-check="done" hidden tabindex="-1">접수되었습니다. 담당자가 확인 후 연락드리며, 평면도·분양가가 공개되면 가장 먼저 안내드리겠습니다.</p>
         </div>
 
         <div class="info-card reveal d2">
@@ -1280,19 +1282,6 @@ input::placeholder,textarea::placeholder{color:#A39E97}
     }, 1200);
   }
 
-  /* ── 유입 경로(UTM) — 페이지 들어올 때 값 고정 ── */
-  var UTM = (function(){
-    try{
-      var q=new URLSearchParams(location.search);
-      var readParam=function(k){
-        var v=(q.get(k)||'').trim();
-        return /^[A-Za-z0-9._~%\-]{1,80}$/.test(v) ? v : '';
-      };
-      var o={ source:readParam('utm_source'), medium:readParam('utm_medium'), campaign:readParam('utm_campaign') };
-      return (o.source||o.medium||o.campaign) ? o : null;
-    }catch(_e){ return null; }
-  })();
-
   /* ── 개인정보 토글 / 연락처 하이픈 ── */
   $('#privBtn').addEventListener('click', function(e){ e.preventDefault(); $('#privBox').classList.toggle('open'); });
   var phoneEl=$('#f-phone');
@@ -1303,74 +1292,11 @@ input::placeholder,textarea::placeholder{color:#A39E97}
     phoneEl.value=v;
   });
 
-  /* ── 폼 제출 ── */
-  var form=$('#bookForm'), btn=$('#submitBtn'), msg=$('#formMsg');
-  var oaiSent={};   /* OpenAI lead_created 중복 전송 방지 (연락처 기준) */
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    msg.className='form-msg'; msg.textContent='';
-
-    var name=$('#f-name').value.trim();
-    var ph  =$('#f-phone').value.trim();
-    var unit=$('#f-unit').value;
-    var date=$('#f-date').value;
-    var time=$('#f-time').value;
-    var note=$('#f-msg').value.trim();
-
-    if (!name){ msg.className='form-msg err'; msg.textContent='성함을 입력해 주세요.'; $('#f-name').focus(); return; }
-    if (ph.replace(/\D/g,'').length < 10){ msg.className='form-msg err'; msg.textContent='연락처를 정확히 입력해 주세요.'; $('#f-phone').focus(); return; }
-    if (!$('#f-agree').checked){ msg.className='form-msg err'; msg.textContent='개인정보 수집·이용에 동의해 주세요.'; $('#f-agree').focus(); return; }
-
-    var lines=[];
-    if (date) lines.push('[방문 희망일] ' + date + (time ? ' ' + time : ''));
-    if (note) lines.push(note);
-    var message=lines.join('\n');
-
-    btn.disabled=true; btn.textContent='접수 중…';
-    fetch('/api/consult', {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ name:name, phone:ph, unit_type:unit||null, message: message.trim()||null, utm: UTM })
-    })
-    .then(function(r){ if(!r.ok) throw new Error('fail'); return r.json(); })
-    .then(function(){
-      /* 토스 전환(lead): 저장 성공 시에만 */
-      try{
-        var evId=(window.crypto && crypto.randomUUID) ? crypto.randomUUID()
-               : 'LEAD-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
-        if (typeof TossPixel === 'function'){
-          TossPixel('2382883081870412525').lead({ event_id:evId, lead_type:'Consultation', custom_param1:'덕소역더블뷰한강' });
-        }
-      }catch(_px){}
-      /* 네이버 전환(lead): 공통키가 들어 있을 때만 */
-      try{
-        if (window.NAVER_WA && window.wcs && typeof wcs.trans === 'function'){
-          var _conv={}; _conv.type='lead'; wcs.trans(_conv);
-        }
-      }catch(_nv){}
-      /* OpenAI Ads 전환(lead_created): 저장 성공 + 같은 연락처는 1회만 */
-      try{
-        var _oaiKey=ph.replace(/\D/g,'');
-        if (!oaiSent[_oaiKey] && typeof window.oaiq === 'function'){
-          oaiSent[_oaiKey]=true;
-          window.oaiq('measure','lead_created',{ type:'customer_action' });
-        }
-      }catch(_oai){}
-      /* Meta 전환(Lead): 저장 성공 시에만 */
-      try{ if (window.fbq) window.fbq('track', 'Lead'); }catch(_fb){}
-      form.reset();
-      $('#privBox').classList.remove('open');
-      msg.className='form-msg ok';
-      msg.textContent='접수되었습니다. 담당자가 확인 후 연락드리며, 평면도·분양가가 공개되면 가장 먼저 안내드리겠습니다.';
-    })
-    .catch(function(){
-      msg.className='form-msg err';
-      msg.textContent='접수에 실패했습니다. 잠시 후 다시 시도하시거나 1555-1087로 연락해 주세요.';
-    })
-    .finally(function(){
-      btn.disabled=false; btn.textContent='사전 관심 접수하기';
-    });
-  });
+  /* ── 방문 희망일+시간 → 공통 form.js 가 읽는 visit 칸 하나로 (제출은 form.js) ── */
+  var vEl=$('#f-visit');
+  function syncVisit(){ var d=$('#f-date').value, t=$('#f-time').value; vEl.value = d ? d+(t?' '+t:'') : t; }
+  $('#f-date').addEventListener('change', syncVisit);
+  $('#f-time').addEventListener('change', syncVisit);
 
   /* ── 팝업 ── */
   var pw=$('#pw');
@@ -1403,6 +1329,8 @@ input::placeholder,textarea::placeholder{color:#A39E97}
 </script>
 
 <script>window.ADGUARD_SITE = '덕소역더블뷰한강';</script>
+<script>window.SITE = {"phone":"1555-1087","tossId":"2382883081870412525","sourceLabel":"덕소역더블뷰한강"};</script>
+<script src="./form.js" defer></script>
 <script src="./parts.js" defer></script>
 <script src="./adguard.js" defer></script>
 
