@@ -455,6 +455,8 @@ input::placeholder,textarea::placeholder{color:#A39E97}
   .shot a img,.tfig a img{transition:none}
 }
 </style>
+<!-- Microsoft Clarity: 방문 행태 분석(녹화·히트맵). 입력칸은 가림 -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zvfwuwrwhe");</script>
 <style>/* 하위 페이지 머리 (make-subpages.mjs 가 넣음) */
 .sub-hd{background:var(--river);color:var(--paper);padding:clamp(34px,6vw,64px) 0 clamp(26px,4vw,40px)}
 .sub-hd .crumb{font-size:13px;letter-spacing:.02em;opacity:.78;margin:0 0 10px}
@@ -532,7 +534,7 @@ input::placeholder,textarea::placeholder{color:#A39E97}
       <p class="sec-lead reveal d2">84㎡ 평면이 공개되었습니다. 관심 타입을 남겨주시면 분양가와 조건을 안내드리고, 방문 상담 일정도 함께 잡아드립니다.</p>
       <div class="form-grid">
         <div class="form-card reveal d1">
-          <form id="bookForm" data-consult novalidate>
+          <form data-clarity-mask="true" id="bookForm" data-consult novalidate>
             <div class="field">
               <label for="f-name">성함 *</label>
               <input type="text" id="f-name" data-check="name" maxlength="80" name="name" autocomplete="name" placeholder="성함을 입력해 주세요" required>
@@ -640,7 +642,8 @@ input::placeholder,textarea::placeholder{color:#A39E97}
     <nav class="ftr-links" aria-label="덕소역 더블뷰 한강 안내">현장 안내 — <a href="/location/">입지환경</a> · <a href="/premium/">프리미엄</a> · <a href="/unit/">타입·면적</a> · <a href="/guide/">임대 안내</a> · <a href="/contact/">홍보관·관심접수</a></nav>
     <p class="ftr-note">
       ※ 본 홈페이지에 사용된 CG·이미지는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있으며, 사업 과정 및 실제 시공에 따라 변경될 수 있습니다.<br>
-      ※ 분양가와 2차 모집 세부 조건은 상담 시 안내드립니다.
+      ※ 분양가와 2차 모집 세부 조건은 상담 시 안내드립니다.<br>
+      ※ 본 사이트는 화면 개선을 위해 Microsoft Clarity로 방문 행태(스크롤·클릭 위치)를 분석합니다. 입력하신 성함·연락처는 분석 화면에 가려져 보이지 않습니다.
     </p>
 
     <p class="ftr-cr">© 2026 더 타임즈 플레이스. 덕소역 더블뷰 한강 안내.</p>
