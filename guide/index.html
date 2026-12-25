@@ -211,6 +211,7 @@ p{margin:0}
 @media(min-width:768px){.tfig.wide{grid-column:span 2}}
 .tfig figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--river-2);padding:11px 14px;border-bottom:1px solid var(--line)}
 .tarea{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.tarea .tcta{display:block;text-align:center;text-decoration:none;border-radius:0}
 .tarea .h{background:var(--river);color:var(--paper);padding:15px 18px}
 .tarea .h b{font-family:var(--mono);font-size:clamp(18px,2.4vw,23px);font-weight:700;display:block}
 .tarea .h span{font-size:12.5px;color:var(--mist)}
@@ -471,7 +472,7 @@ input::placeholder,textarea::placeholder{color:#A39E97}
 </style>
 </head>
 <body>
-<div hidden aria-hidden="true"><div id="typeTabs" hidden></div><div id="typePanes" hidden></div><video id="heroVid" hidden></video><a id="privBtn" hidden></a><div id="privBox" hidden></div><input id="f-phone" hidden><input id="f-visit" hidden><input id="f-date" hidden><select id="f-time" hidden></select></div>
+<div hidden aria-hidden="true"><div id="typeTabs" hidden></div><div id="typePanes" hidden></div><select id="f-unit" hidden></select><video id="heroVid" hidden></video><a id="privBtn" hidden></a><div id="privBox" hidden></div><input id="f-phone" hidden><input id="f-visit" hidden><input id="f-date" hidden><select id="f-time" hidden></select></div>
 
 <header class="nav">
   <div class="nav-in">
@@ -683,7 +684,7 @@ input::placeholder,textarea::placeholder{color:#A39E97}
             '<div class="r"><dt>계약면적</dt><dd>'+t.con+'㎡</dd></div>'+
             '<div class="r"><dt>대지지분</dt><dd>'+t.land+'㎡</dd></div>'+
             '<div class="r"><dt>전용률</dt><dd>'+rate+'</dd></div>'+
-          '</dl></div>'+
+          '</dl><a class="btn tcta" href="/contact/" data-unit="'+t.k+'">'+t.k+'형 상담 신청</a></div>'+
       '</div>';
     panesEl.appendChild(p);
   });
@@ -691,6 +692,15 @@ input::placeholder,textarea::placeholder{color:#A39E97}
     $$('#typeTabs .tab').forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('aria-controls')==='pane-'+k?'true':'false'); });
     $$('.tpane').forEach(function(p){ p.classList.toggle('on', p.id==='pane-'+k); });
   }
+
+  /* ── 타입을 보던 손님을 상담폼으로: 보던 타입을 미리 골라 둔다 ── */
+  function fillUnit(){ try{ var u = sessionStorage.getItem('want_unit'), s = $('#f-unit'); if (u && s) s.value = u; }catch(_e){} }
+  panesEl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-unit]'); if (!b) return;
+    try{ sessionStorage.setItem('want_unit', b.getAttribute('data-unit')); }catch(_e){}
+    fillUnit();
+  });
+  fillUnit();
 
   /* ── 안내 이미지 눌러서 확대 (parts.js 갤러리) ── */
   $$('.shot > img').forEach(function(img){
@@ -825,7 +835,11 @@ input::placeholder,textarea::placeholder{color:#A39E97}
   }
   var hide=false;
   try{ var saved=localStorage.getItem('dv_pw'); hide = saved && (Date.now()-Number(saved) < 864e5); }catch(_e){}
-  if (!hide) setTimeout(function(){ pw.hidden=false; $('#pwIn').focus(); }, 700);
+  /* 열자마자 덮으면 방문자의 첫 동작이 닫기가 된다(Clarity 12/25: 전체 클릭의 21~26%). 25초 뒤, 상담·전화로 이미 움직인 손님에겐 안 띄운다 */
+  var acted = false;
+  document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('a[href^="tel:"],a[href$="contact"],a[href$="contact/"],.tcta')) acted = true; }, true);
+  document.addEventListener('focusin', function(e){ if (e.target.closest && e.target.closest('#bookForm')) acted = true; });
+  if (!hide) setTimeout(function(){ if (acted) return; pw.hidden=false; $('#pwIn').focus(); }, 25000);
   $('#pwX').addEventListener('click', closePw);
   $('#pwGo').addEventListener('click', closePw);
   pw.addEventListener('click', function(e){ if (e.target===pw) closePw(); });

@@ -33,7 +33,11 @@ module.exports = async (req, res) => {
       .filter(Boolean)
       .join(' / ');
   })();
-  const storedMessage = [note, utmLine ? `[유입경로] ${utmLine}` : ''].filter(Boolean).join('\n') || null;
+  /* 네이버 검색광고 자동 추적값: 어떤 키워드로 온 손님인지 접수에 남긴다 */
+  const cleanKw = (v) => String(v == null ? '' : v).replace(/[^0-9A-Za-z가-힣 .\-]/g, '').slice(0, 60);
+  const kwLine = [['키워드', 'n_keyword'], ['검색어', 'n_query']]
+    .map(([t, k]) => { const v = cleanKw(a[k]); return v ? `${t}=${v}` : ''; }).filter(Boolean).join(' / ');
+  const storedMessage = [note, utmLine ? `[유입경로] ${utmLine}` : '', kwLine ? `[검색광고] ${kwLine}` : ''].filter(Boolean).join('\n') || null;
 
   /* ── 1. Supabase 저장 ── */
   const SUPABASE_URL = 'https://tctilpuhknxucrlnhlky.supabase.co';
@@ -110,7 +114,7 @@ module.exports = async (req, res) => {
               </tr>
               <tr>
                 <td style="padding:10px 14px;background:#F2F5F6;font-weight:700;border:1px solid #CBDDE8;color:#14455F;">유입 경로</td>
-                <td style="padding:10px 14px;border:1px solid #CBDDE8;font-family:monospace;font-size:12.5px;">${utmLine ? esc(utmLine) : '직접 방문'}</td>
+                <td style="padding:10px 14px;border:1px solid #CBDDE8;font-family:monospace;font-size:12.5px;">${esc([utmLine, kwLine].filter(Boolean).join(' / ')) || '직접 방문'}</td>
               </tr>
               <tr>
                 <td style="padding:10px 14px;background:#F2F5F6;font-weight:700;border:1px solid #CBDDE8;color:#14455F;">문의 내용</td>

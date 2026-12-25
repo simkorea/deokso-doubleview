@@ -1,6 +1,6 @@
 {
   "_설명": "공통 점검·상담폼용 공개 값만. 이 현장은 공통 뼈대 이전에 만들어져 index.html 을 이 파일로 다시 만들지 않는다(직접 관리).",
-  "starterVersion": "1.5.0",
+  "starterVersion": "1.5.1",
   "siteKey": "deokso-doubleview",
   "siteName": "덕소역 더블뷰 한강",
   "sourceLabel": "덕소역더블뷰한강",

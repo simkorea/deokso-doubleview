@@ -45,6 +45,24 @@
     });
   }
 
+  // ── 전화·문자·카톡 버튼 누름 측정 ────────────────────────────
+  // 광고비는 나가는데 전화 문의가 안 보이던 구멍. 깔려 있는 측정 도구에만 보낸다.
+  // 네이버 'call' 유형은 광고 보고서에 안 나와서 custom001(전화)·custom002(문자·카톡)을 쓴다.
+  // 같은 방문에서는 종류별 1번만 센다.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href*="pf.kakao.com"],a[href*="open.kakao.com"]');
+    if (!a) return;
+    var tel = a.getAttribute('href').indexOf('tel:') === 0;
+    var name = tel ? 'phone_click' : 'message_click';
+    try {
+      if (sessionStorage.getItem('ct_' + name)) return;
+      sessionStorage.setItem('ct_' + name, '1');
+    } catch (_) { /* 저장이 막혀 있으면 그대로 센다 */ }
+    try { if (window.NAVER_WA && window.wcs && typeof wcs.trans === 'function') wcs.trans({ type: tel ? 'custom001' : 'custom002' }); } catch (_) {}
+    try { if (typeof window.fbq === 'function') fbq('track', 'Contact'); } catch (_) {}
+    try { if (typeof window.clarity === 'function') clarity('event', name); } catch (_) {}
+  }, true);
+
   // ── 0) 반복 접속 판정 ────────────────────────────────────────
   // 광고 유입 여부와 관계없이 모든 방문에서 실행한다.
   // 판정은 서버(IP 단위)에서 내려지므로 캐시 삭제로 회피할 수 없다.
@@ -264,7 +282,7 @@
       '<p style="margin:0;color:#555;">수집된 정보는 클라우드 데이터베이스 서비스(Supabase)에 저장·보관됩니다.</p>' +
 
       '<div style="font-weight:600;margin:16px 0 6px;">7. 광고 성과 측정 도구</div>' +
-      '<p style="margin:0;color:#555;">광고 유입과 신청 완료 여부를 확인하기 위해 네이버 애널리틱스·전환 추적, 토스 픽셀, 메타 픽셀(Facebook·Instagram), OpenAI Ads 측정 스크립트가 사용될 수 있습니다. 이 과정에서 각 사업자가 쿠키 또는 유사 기술로 방문 기록을 처리합니다. 신청서에 입력하신 성함·연락처는 이 스크립트로 전송하지 않습니다.</p>' +
+      '<p style="margin:0;color:#555;">광고 유입과 신청 완료·전화 버튼 누름 여부를 확인하기 위해 네이버 애널리틱스·전환 추적, 토스 픽셀, 메타 픽셀, Microsoft Clarity, OpenAI Ads 측정 스크립트가 사용될 수 있습니다. 이 과정에서 각 사업자가 쿠키 또는 유사 기술로 방문 기록을 처리합니다. 신청서에 입력하신 성함·연락처는 이 스크립트로 전송하지 않습니다.</p>' +
 
       '<div style="font-weight:600;margin:16px 0 6px;">8. 수집 거부 방법</div>' +
       '<p style="margin:0;color:#555;">브라우저에서 자바스크립트 실행을 차단하면 위 정보는 수집되지 않습니다. 다만 이 경우 사이트 일부 기능이 정상 동작하지 않을 수 있습니다.</p>' +
